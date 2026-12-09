@@ -4,5 +4,6 @@ __pycache__/
 .env
 data/bitext.csv
 evidence/*.log
+evidence/**/*.log
 evidence/*render*.png
 deliverables/*.zip

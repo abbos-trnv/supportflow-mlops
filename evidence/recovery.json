@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "ticket_id": "929dbe1f-9094-4664-aa16-816a3d4c68ce",
+  "final_status": "processed",
+  "category": "INVOICE",
+  "model_version": "bitext-tfidf-lr-v1",
+  "description": "API accepted while worker was stopped; durable outbox recovered on worker restart."
+}

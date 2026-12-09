@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-09T16:29:09+0000",
+  "checks": [
+    "real_async_inference",
+    "idempotent_submission",
+    "409_on_key_reuse",
+    "422_non_English",
+    "feedback",
+    "history_filters",
+    "analytics",
+    "naturally_scheduled_etl",
+    "prometheus",
+    "grafana_panels",
+    "streamlit_health",
+    "openapi"
+  ],
+  "smoke_ticket": "2ae231f9-a094-4cb2-9ba3-bc6ec4132ee5",
+  "category": "SHIPPING",
+  "etl_run": {
+    "id": 1,
+    "finished_at": "2026-12-09T16:29:03.860085+00:00",
+    "rows_written": 18,
+    "source_count": 23,
+    "run_id": "6b2176f6-1c9e-42bf-ac88-9d71a4227db4"
+  },
+  "panels": [
+    "Поток предсказаний — в секунду",
+    "Время ML-инференса — p95",
+    "От приёма до результата — p95",
+    "Ошибки воркера / секунду",
+    "Нагрузка команд — обращения по категориям",
+    "Доля исправлений среди проверенных",
+    "Низкая уверенность — на ручную проверку",
+    "Версия модели и результаты",
+    "ETL-витрина: распределение нагрузки (UTC, без фильтров)",
+    "Свежесть ETL — секунд с обновления"
+  ],
+  "demonstration_feedback": "One deliberately wrong review for testing the correction-rate plumbing; not real user labels.",
+  "throughput_probe": {
+    "requests": 22,
+    "client_concurrency": 3,
+    "wall_seconds": 2.4698495940000385,
+    "completed_per_second": 8.907424991968826,
+    "mean_accept_ms": 28.72322318182796,
+    "median_inference_ms": 0.880756499952895,
+    "median_end_to_end_ms": 381.73199999999997,
+    "note": "Small end-to-end demonstration, includes HTTP and polling; not a capacity benchmark."
+  }
+}
