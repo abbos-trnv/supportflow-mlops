@@ -22,6 +22,8 @@ jobs:
         run: python tests/integration.py
       - name: Durable outbox recovery
         run: python tests/outbox_recovery.py
+      - name: Poison message guard
+        run: docker compose exec -T worker python scripts/test_poison.py
       - name: Streamlit interaction
         run: docker compose exec -T ui python scripts/test_ui.py
       - name: Collect diagnostics

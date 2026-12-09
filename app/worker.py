@@ -2,6 +2,7 @@
 import json
 import os
 import time
+import uuid
 import joblib
 import pika
 from prometheus_client import Counter,Histogram,Gauge,start_http_server
@@ -45,7 +46,7 @@ def dispatch(ch):
 def process(ch,method,body,pipeline,meta):
     ident=None
     try:
-        ident=json.loads(body)['ticket_id']
+        ident=str(uuid.UUID(json.loads(body)['ticket_id']))
         with connect() as conn,conn.cursor() as cur:
             cur.execute('SELECT * FROM tickets WHERE id=%s FOR UPDATE',(ident,))
             row=cur.fetchone()
