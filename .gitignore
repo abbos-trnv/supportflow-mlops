@@ -5,5 +5,7 @@ __pycache__/
 data/bitext.csv
 evidence/*.log
 evidence/**/*.log
+evidence/ci-latest/
+evidence/ci-final/
 evidence/*render*.png
 deliverables/*.zip

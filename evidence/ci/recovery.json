@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "ticket_id": "1cf70971-c88d-454b-b271-a52bc1a73028",
+  "ticket_id": "9cfdeae6-75b5-4acc-8a73-c35dbb51f7d9",
   "final_status": "processed",
   "category": "INVOICE",
   "model_version": "bitext-tfidf-lr-v1",

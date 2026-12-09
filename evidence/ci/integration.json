@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "checked_at": "2026-12-09T16:29:09+0000",
+  "checked_at": "2026-12-09T16:48:08+0000",
   "checks": [
     "real_async_inference",
     "idempotent_submission",
@@ -15,14 +15,14 @@
     "streamlit_health",
     "openapi"
   ],
-  "smoke_ticket": "2ae231f9-a094-4cb2-9ba3-bc6ec4132ee5",
+  "smoke_ticket": "6f795b45-a923-49ce-bc3e-ded984d234b8",
   "category": "SHIPPING",
   "etl_run": {
     "id": 1,
-    "finished_at": "2026-12-09T16:29:03.860085+00:00",
+    "finished_at": "2026-12-09T16:48:04.828662+00:00",
     "rows_written": 18,
     "source_count": 23,
-    "run_id": "6b2176f6-1c9e-42bf-ac88-9d71a4227db4"
+    "run_id": "8b7228f8-1143-45f8-960b-3978c6f1adc3"
   },
   "panels": [
     "Поток предсказаний — в секунду",
@@ -40,11 +40,11 @@
   "throughput_probe": {
     "requests": 22,
     "client_concurrency": 3,
-    "wall_seconds": 2.4698495940000385,
-    "completed_per_second": 8.907424991968826,
-    "mean_accept_ms": 28.72322318182796,
-    "median_inference_ms": 0.880756499952895,
-    "median_end_to_end_ms": 381.73199999999997,
+    "wall_seconds": 2.3066360290000034,
+    "completed_per_second": 9.537698936202634,
+    "mean_accept_ms": 18.86526754545447,
+    "median_inference_ms": 0.6026819999931377,
+    "median_end_to_end_ms": 252.21499999999997,
     "note": "Small end-to-end demonstration, includes HTTP and polling; not a capacity benchmark."
   }
 }
