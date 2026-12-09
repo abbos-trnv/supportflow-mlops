@@ -89,6 +89,10 @@ def main():
         assert data['daily']
         return data['etl_runs'][0]
     etl=eventually(etl_ready,300)
+    # ETL waiting can exceed the one-minute rate window. Generate fresh real events
+    # so the latency panels are checked under load rather than when legitimately idle.
+    fresh=fetch('/demo?count=12',{},method='POST')
+    eventually(lambda:[complete(ident) for ident in fresh['ids']])
     def prom_ready():
         targets=fetch('/api/v1/targets',base=PROM)['data']['activeTargets']
         assert targets and all(t['health']=='up' for t in targets),targets
