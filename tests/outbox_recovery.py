@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    (ROOT/'evidence').mkdir(exist_ok=True)
     subprocess.run(['docker','compose','stop','worker'],cwd=ROOT,check=True)
     try:
         row=fetch('/tickets',dict(text='I want to get an invoice for my last purchase.',channel='web'))

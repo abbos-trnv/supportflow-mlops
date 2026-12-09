@@ -47,6 +47,7 @@ def prom(expr):
 
 
 def main():
+    (ROOT/'evidence').mkdir(exist_ok=True)
     eventually(lambda: fetch('/health'))
     meta=fetch('/model'); assert len(meta['categories'])==11
     schema=fetch('/openapi.json'); assert '/tickets/{ticket_id}/feedback' in schema['paths']

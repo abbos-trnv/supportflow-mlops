@@ -4,6 +4,7 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir --retries 6 --timeout 120 -r requirements.txt
 COPY app app
+COPY .streamlit .streamlit
 COPY scripts scripts
 COPY models models
 COPY data/manifest.json data/demo.json data/

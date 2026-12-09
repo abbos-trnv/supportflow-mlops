@@ -27,6 +27,7 @@ services:
       retries: 30
   rabbitmq:
     image: rabbitmq:3.13-alpine
+    hostname: supportflow-rabbit
     environment:
       RABBITMQ_DEFAULT_USER: support
       RABBITMQ_DEFAULT_PASS: support_local
