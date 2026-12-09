@@ -1,0 +1,114 @@
+name: supportflow
+x-app: &app
+  image: supportflow-app:local
+  build: .
+  restart: unless-stopped
+  environment: &env
+    DATABASE_URL: postgresql://support:support_local@postgres:5432/supportflow
+    AMQP_URL: amqp://support:support_local@rabbitmq:5672/%2F
+    DAGSTER_HOME: /srv/dagster
+  volumes:
+    - logs:/srv/logs
+  networks: [support]
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: support_local
+      POSTGRES_DB: supportflow
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    networks: [support]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U support -d supportflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: support
+      RABBITMQ_DEFAULT_PASS: support_local
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2 +A 2"
+    volumes: ["rabbit_data:/var/lib/rabbitmq"]
+    networks: [support]
+    mem_limit: 256m
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+  api:
+    <<: *app
+    ports: ["127.0.0.1:18000:8000"]
+    mem_limit: 256m
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request;urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  worker:
+    <<: *app
+    command: [python, -m, app.worker]
+    mem_limit: 384m
+    cpus: 1
+    depends_on:
+      api: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+  ui:
+    <<: *app
+    command: [streamlit, run, app/ui.py, --server.address=0.0.0.0, --server.port=8501, --server.headless=true, --browser.gatherUsageStats=false]
+    environment:
+      <<: *env
+      API_URL: http://api:8000
+    mem_limit: 384m
+    ports: ["127.0.0.1:18501:8501"]
+    depends_on:
+      api: {condition: service_healthy}
+  scheduler:
+    <<: *app
+    command: [dagster-daemon, run, -m, app.orchestration]
+    mem_limit: 768m
+    cpus: 1
+    volumes:
+      - logs:/srv/logs
+      - dagster_data:/srv/dagster
+      - ./dagster.yaml:/srv/dagster/dagster.yaml:ro
+    depends_on:
+      api: {condition: service_healthy}
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=24h", "--storage.tsdb.retention.size=128MB"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports: ["127.0.0.1:19090:9090"]
+    networks: [support]
+    mem_limit: 192m
+  grafana:
+    image: grafana/grafana:11.6.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: supportflow_local
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports: ["127.0.0.1:13000:3000"]
+    networks: [support]
+    mem_limit: 384m
+    depends_on:
+      api: {condition: service_healthy}
+networks:
+  support:
+volumes:
+  postgres_data:
+  rabbit_data:
+  logs:
+  dagster_data:
+  prometheus_data:
+  grafana_data:

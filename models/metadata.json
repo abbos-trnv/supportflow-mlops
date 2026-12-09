@@ -1,0 +1,31 @@
+{
+  "version": "bitext-tfidf-lr-v1",
+  "language": "en",
+  "categories": [
+    "ACCOUNT",
+    "CANCEL",
+    "CONTACT",
+    "DELIVERY",
+    "FEEDBACK",
+    "INVOICE",
+    "ORDER",
+    "PAYMENT",
+    "REFUND",
+    "SHIPPING",
+    "SUBSCRIPTION"
+  ],
+  "seed": 42,
+  "dataset": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "source_rows": 26872,
+  "deduplicated_rows": 24274,
+  "ambiguous_texts_removed": 0,
+  "train_rows": 19419,
+  "test_rows": 4855,
+  "accuracy": 0.9983522142121524,
+  "macro_f1": 0.9985431321883067,
+  "training_seconds": 2.0719627999933437,
+  "evaluation": "Stratified 80/20 split after normalized exact deduplication; synthetic template leakage can remain.",
+  "limitations": "English, hybrid-synthetic examples; heldout score is not production accuracy; confidence is uncalibrated."
+}

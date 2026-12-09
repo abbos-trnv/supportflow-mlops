@@ -1,0 +1,392 @@
+{
+  "uid": "supportflow",
+  "title": "SupportFlow • Операции и бизнес",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "utc",
+  "refresh": "5s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Поток предсказаний — в секунду",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "support-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "support-prom"
+          },
+          "expr": "sum(rate(support_predictions_total[1m])) or vector(0)",
+          "legendFormat": "{{category}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Время ML-инференса — p95",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "support-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "support-prom"
+          },
+          "expr": "histogram_quantile(0.95,sum by(le)(rate(support_inference_seconds_bucket[1m])))",
+          "legendFormat": "{{category}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "От приёма до результата — p95",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "support-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "support-prom"
+          },
+          "expr": "histogram_quantile(0.95,sum by(le)(rate(support_end_to_end_seconds_bucket[1m])))",
+          "legendFormat": "{{category}}"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "title": "Ошибки воркера / секунду",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "support-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "support-prom"
+          },
+          "expr": "rate(support_worker_errors_total[1m])",
+          "legendFormat": "{{category}}"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "Нагрузка команд — обращения по категориям",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "support-db"
+          },
+          "rawSql": "SELECT coalesce(t.category,'WAITING') AS category,count(*) AS tickets FROM tickets t WHERE $__timeFilter(t.created_at) AND ('__all' IN (${channel:sqlstring}) OR t.channel IN (${channel:sqlstring}))\n AND ('__all' IN (${category:sqlstring}) OR t.category IN (${category:sqlstring})) GROUP BY 1 ORDER BY 2 DESC",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "title": "Доля исправлений среди проверенных",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "support-db"
+          },
+          "rawSql": "SELECT 100.0*count(*) FILTER(WHERE f.category<>t.category)/nullif(count(f.ticket_id),0) AS correction_percent FROM tickets t JOIN feedback f ON f.ticket_id=t.id WHERE $__timeFilter(t.created_at) AND ('__all' IN (${channel:sqlstring}) OR t.channel IN (${channel:sqlstring}))\n AND ('__all' IN (${category:sqlstring}) OR t.category IN (${category:sqlstring}))",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Низкая уверенность — на ручную проверку",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "support-db"
+          },
+          "rawSql": "SELECT count(*) AS needs_review FROM tickets t WHERE t.status='processed' AND t.confidence<0.65 AND $__timeFilter(t.created_at) AND ('__all' IN (${channel:sqlstring}) OR t.channel IN (${channel:sqlstring}))\n AND ('__all' IN (${category:sqlstring}) OR t.category IN (${category:sqlstring}))",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "title": "Версия модели и результаты",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "support-db"
+          },
+          "rawSql": "SELECT coalesce(t.model_version,'WAITING') AS model_version,count(*) AS tickets,avg(t.confidence) AS avg_confidence,avg(t.end_to_end_ms) AS avg_latency_ms FROM tickets t WHERE $__timeFilter(t.created_at) AND ('__all' IN (${channel:sqlstring}) OR t.channel IN (${channel:sqlstring}))\n AND ('__all' IN (${category:sqlstring}) OR t.category IN (${category:sqlstring})) GROUP BY 1",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "title": "ETL-витрина: распределение нагрузки (UTC, без фильтров)",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "support-db"
+          },
+          "rawSql": "SELECT * FROM category_daily ORDER BY day DESC,tickets DESC LIMIT 100",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 10,
+      "title": "Свежесть ETL — секунд с обновления",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "postgres",
+            "uid": "support-db"
+          },
+          "rawSql": "SELECT extract(epoch FROM(now()-max(finished_at))) AS seconds_since_etl FROM etl_runs",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "channel",
+        "label": "Канал",
+        "type": "custom",
+        "query": "web,email,chat",
+        "multi": true,
+        "includeAll": true,
+        "allValue": "__all",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "category",
+        "label": "Категория",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "support-db"
+        },
+        "query": "SELECT DISTINCT category FROM tickets WHERE category IS NOT NULL ORDER BY 1",
+        "definition": "SELECT DISTINCT category FROM tickets WHERE category IS NOT NULL ORDER BY 1",
+        "multi": true,
+        "includeAll": true,
+        "allValue": "__all",
+        "refresh": 1,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      }
+    ]
+  }
+}

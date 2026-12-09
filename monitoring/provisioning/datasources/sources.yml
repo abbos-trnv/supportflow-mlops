@@ -1,0 +1,20 @@
+apiVersion: 1
+datasources:
+  - name: SupportFlow Prometheus
+    uid: support-prom
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+  - name: SupportFlow PostgreSQL
+    uid: support-db
+    type: postgres
+    url: postgres:5432
+    user: grafana_ro
+    jsonData:
+      database: supportflow
+      sslmode: disable
+      postgresVersion: 1600
+      maxOpenConns: 3
+    secureJsonData:
+      password: grafana_readonly_local

@@ -1,0 +1,178 @@
+[
+  {
+    "text": "i cannot inform of a isgnup issue",
+    "expected_category": "ACCOUNT"
+  },
+  {
+    "text": "what do I need to do to reset my user profile PIN code?",
+    "expected_category": "ACCOUNT"
+  },
+  {
+    "text": "i dont know what to do to cancel a freemium account",
+    "expected_category": "ACCOUNT"
+  },
+  {
+    "text": "how do I create a premium account?",
+    "expected_category": "ACCOUNT"
+  },
+  {
+    "text": "how could I see the cancellation fee?",
+    "expected_category": "CANCEL"
+  },
+  {
+    "text": "need help to check the early exit charges",
+    "expected_category": "CANCEL"
+  },
+  {
+    "text": "i have to check the termination charges how to do it",
+    "expected_category": "CANCEL"
+  },
+  {
+    "text": "I want to check the early termination penalty",
+    "expected_category": "CANCEL"
+  },
+  {
+    "text": "I don't know what to doto speak to someone",
+    "expected_category": "CONTACT"
+  },
+  {
+    "text": "need to get in touch with customer assistance how to do it",
+    "expected_category": "CONTACT"
+  },
+  {
+    "text": "I want to check at what time customer support available is",
+    "expected_category": "CONTACT"
+  },
+  {
+    "text": "I need assistance to contact somebody",
+    "expected_category": "CONTACT"
+  },
+  {
+    "text": "I need assistance to see what shipment options you offer",
+    "expected_category": "DELIVERY"
+  },
+  {
+    "text": "can you hlp me seeing when my product is going to arrive?",
+    "expected_category": "DELIVERY"
+  },
+  {
+    "text": "I don't know how to see when my delivery is going to arrive",
+    "expected_category": "DELIVERY"
+  },
+  {
+    "text": "would you give me information about the shipping period?",
+    "expected_category": "DELIVERY"
+  },
+  {
+    "text": "want help to file a consumer claim",
+    "expected_category": "FEEDBACK"
+  },
+  {
+    "text": "i want help to lodge a customer complaint",
+    "expected_category": "FEEDBACK"
+  },
+  {
+    "text": "can you help me lodging a reclamation?",
+    "expected_category": "FEEDBACK"
+  },
+  {
+    "text": "is there an address to send a comment for your services?",
+    "expected_category": "FEEDBACK"
+  },
+  {
+    "text": "is it possible to locate my damn bill from {{Person Name}}?",
+    "expected_category": "INVOICE"
+  },
+  {
+    "text": "I am  trying to download invoice #00108",
+    "expected_category": "INVOICE"
+  },
+  {
+    "text": "help seeing invoice #00108",
+    "expected_category": "INVOICE"
+  },
+  {
+    "text": "I don't know what I need to do to downloa the invoice #85632",
+    "expected_category": "INVOICE"
+  },
+  {
+    "text": "need help seeing the fucking status of order {{Order Number}}",
+    "expected_category": "ORDER"
+  },
+  {
+    "text": "wanna check the status of purchase {{Order Number}} how to do it",
+    "expected_category": "ORDER"
+  },
+  {
+    "text": "help me shop several damn articles",
+    "expected_category": "ORDER"
+  },
+  {
+    "text": "where to purchase an article?",
+    "expected_category": "ORDER"
+  },
+  {
+    "text": "ned assistance checking ur available payment methods",
+    "expected_category": "PAYMENT"
+  },
+  {
+    "text": "I do not know how I can notify of a payment issue",
+    "expected_category": "PAYMENT"
+  },
+  {
+    "text": "what do i need to do to check the payment methods",
+    "expected_category": "PAYMENT"
+  },
+  {
+    "text": "i need help checking ur accepted payment methods",
+    "expected_category": "PAYMENT"
+  },
+  {
+    "text": "help checking your money back policy",
+    "expected_category": "REFUND"
+  },
+  {
+    "text": "i have to see in which cases can i askfor my money back",
+    "expected_category": "REFUND"
+  },
+  {
+    "text": "check my reimbursement status",
+    "expected_category": "REFUND"
+  },
+  {
+    "text": "i expect a rebate of {{Refund Amount}} dollars",
+    "expected_category": "REFUND"
+  },
+  {
+    "text": "I need assistance entering a secondary shipping address",
+    "expected_category": "SHIPPING"
+  },
+  {
+    "text": "I have entered a wrong fucking delivery address, correct it",
+    "expected_category": "SHIPPING"
+  },
+  {
+    "text": "i have to set up the delivery  address",
+    "expected_category": "SHIPPING"
+  },
+  {
+    "text": "where do I set up the new delivery address?",
+    "expected_category": "SHIPPING"
+  },
+  {
+    "text": "could you help me unsubscribe from your bloody newsletter?",
+    "expected_category": "SUBSCRIPTION"
+  },
+  {
+    "text": "I need assistance signing up to your damn newsletter",
+    "expected_category": "SUBSCRIPTION"
+  },
+  {
+    "text": "i want information about my fucking newsletter subscriptino",
+    "expected_category": "SUBSCRIPTION"
+  },
+  {
+    "text": "could you help me unsubscribe to your newsletter?",
+    "expected_category": "SUBSCRIPTION"
+  }
+]

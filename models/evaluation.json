@@ -1,0 +1,81 @@
+{
+  "ACCOUNT": {
+    "precision": 0.9953574744661096,
+    "recall": 1.0,
+    "f1-score": 0.9976733364355514,
+    "support": 1072.0
+  },
+  "CANCEL": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 188.0
+  },
+  "CONTACT": {
+    "precision": 1.0,
+    "recall": 0.9974554707379135,
+    "f1-score": 0.9987261146496815,
+    "support": 393.0
+  },
+  "DELIVERY": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 329.0
+  },
+  "FEEDBACK": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 398.0
+  },
+  "INVOICE": {
+    "precision": 0.997229916897507,
+    "recall": 1.0,
+    "f1-score": 0.9986130374479889,
+    "support": 360.0
+  },
+  "ORDER": {
+    "precision": 1.0,
+    "recall": 0.995114006514658,
+    "f1-score": 0.9975510204081632,
+    "support": 614.0
+  },
+  "PAYMENT": {
+    "precision": 1.0,
+    "recall": 0.9949622166246851,
+    "f1-score": 0.9974747474747475,
+    "support": 397.0
+  },
+  "REFUND": {
+    "precision": 0.9980657640232108,
+    "recall": 1.0,
+    "f1-score": 0.9990319457889641,
+    "support": 516.0
+  },
+  "SHIPPING": {
+    "precision": 0.9974358974358974,
+    "recall": 0.9974358974358974,
+    "f1-score": 0.9974358974358974,
+    "support": 390.0
+  },
+  "SUBSCRIPTION": {
+    "precision": 1.0,
+    "recall": 0.9949494949494949,
+    "f1-score": 0.9974683544303797,
+    "support": 198.0
+  },
+  "accuracy": 0.9983522142121524,
+  "macro avg": {
+    "precision": 0.9989171866202476,
+    "recall": 0.9981742805693318,
+    "f1-score": 0.9985431321883067,
+    "support": 4855.0
+  },
+  "weighted avg": {
+    "precision": 0.9983579643556639,
+    "recall": 0.9983522142121524,
+    "f1-score": 0.998351986133866,
+    "support": 4855.0
+  }
+}

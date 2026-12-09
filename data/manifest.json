@@ -1,0 +1,12 @@
+{
+  "dataset": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "source_rows": 26872,
+  "train_rows": 19419,
+  "test_rows": 4855,
+  "license": "CDLA-Sharing-1.0",
+  "attribution": "Bitext Innovations SL",
+  "hybrid_synthetic": true,
+  "redistributed": "Only heldout demonstration excerpts in demo.json; original license applies to them."
+}
