@@ -362,7 +362,7 @@
         "query": "web,email,chat",
         "multi": true,
         "includeAll": true,
-        "allValue": "__all",
+        "allValue": "'__all'",
         "current": {
           "text": "All",
           "value": "$__all"
@@ -380,7 +380,7 @@
         "definition": "SELECT DISTINCT category FROM tickets WHERE category IS NOT NULL ORDER BY 1",
         "multi": true,
         "includeAll": true,
-        "allValue": "__all",
+        "allValue": "'__all'",
         "refresh": 1,
         "current": {
           "text": "All",

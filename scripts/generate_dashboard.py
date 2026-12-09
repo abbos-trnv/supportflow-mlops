@@ -43,9 +43,9 @@ dashboard=dict(uid='supportflow',title='SupportFlow • Операции и би
     timezone='utc',refresh='5s',time={'from':'now-24h','to':'now'},panels=panels,
     templating={'list':[
         dict(name='channel',label='Канал',type='custom',query='web,email,chat',multi=True,includeAll=True,
-             allValue='__all',current={'text':'All','value':'$__all'}),
+             allValue="'__all'",current={'text':'All','value':'$__all'}),
         dict(name='category',label='Категория',type='query',datasource=db,
              query="SELECT DISTINCT category FROM tickets WHERE category IS NOT NULL ORDER BY 1",
              definition="SELECT DISTINCT category FROM tickets WHERE category IS NOT NULL ORDER BY 1",
-             multi=True,includeAll=True,allValue='__all',refresh=1,current={'text':'All','value':'$__all'})]})
+             multi=True,includeAll=True,allValue="'__all'",refresh=1,current={'text':'All','value':'$__all'})]})
 (ROOT/'monitoring/dashboards/supportflow.json').write_text(json.dumps(dashboard,ensure_ascii=False,indent=2),encoding='utf-8')

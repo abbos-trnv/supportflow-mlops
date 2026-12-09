@@ -100,6 +100,9 @@ def main():
         return targets
     eventually(prom_ready)
     dashboard=json.loads((ROOT/'monitoring/dashboards/supportflow.json').read_text())
+    # Grafana skips formatter escaping for a custom All value (even :sqlstring).
+    # Use the actual configured literal so a broken All configuration fails SQL here.
+    all_values={v['name']:v['allValue'] for v in dashboard['templating']['list']}
     live=fetch('/api/dashboards/uid/supportflow',base=GRAFANA,auth=True)
     assert len(live['dashboard']['panels'])==10
     checked=[]
@@ -108,7 +111,7 @@ def main():
         if 'expr' in target:
             eventually(lambda: assert_series(target['expr']))
         else:
-            target['rawSql']=target['rawSql'].replace('${channel:sqlstring}',"'__all'").replace('${category:sqlstring}',"'__all'")
+            target['rawSql']=target['rawSql'].replace('${channel:sqlstring}',all_values['channel']).replace('${category:sqlstring}',all_values['category'])
             end=int(time.time()*1000)
             result=fetch('/api/ds/query',dict(queries=[target],**{'from':str(end-86400000),'to':str(end)}),base=GRAFANA,auth=True)
             response=result['results']['A']
